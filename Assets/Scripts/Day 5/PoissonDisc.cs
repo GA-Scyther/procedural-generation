@@ -53,11 +53,11 @@ public class PoissonDisc
         }
 
 
-        Vector2 firstPoint = new Vector2(_rng.Next(0, width), _rng.Next(0, height));
+        Vector2 firstPoint = new Vector2((float)_rng.NextDouble() * width, (float)_rng.NextDouble() * height);
         _points.Add(firstPoint);
         _active.Add(firstPoint);
         grid[(int)(firstPoint.x / cellSize), (int)(firstPoint.y / cellSize)] = _points.Count - 1;
-
+            
 
 
 
@@ -84,15 +84,19 @@ public class PoissonDisc
                 {
                     _points.Add(candidate);
                     _active.Add(candidate);
-                    grid[(int)(candidate.x / cellSize), (int)(candidate.y / cellSize)] = i;
-                }
+                    grid[(int)(candidate.x / cellSize), (int)(candidate.y / cellSize)] = _points.Count - 1;
 
+                    found = true;
+                    break;
+                }
             }
+
             if (!found)
             {
                 _active.RemoveAt(i);
             }
         }
+
     }
 
 
@@ -105,10 +109,10 @@ public class PoissonDisc
         {
             for (int y = cY - 2; y < cY + 3; y++)
             {
-                if (x > width || y > width || x < 0 || y < 0)
+                if (x > width / cellSize || y > height / cellSize || x < 0 || y < 0)
                 {
                     continue;
-                }
+                }   
 
                 int i = grid[x, y];
                 if (i != -1 && Vector2.Distance(_points[i], candidate) < radius)

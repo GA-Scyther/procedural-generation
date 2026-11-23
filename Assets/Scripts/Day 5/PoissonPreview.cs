@@ -11,8 +11,14 @@ public class PoissonPreview : MonoBehaviour
 
     List<Vector2> points;
 
+    public bool _auto;
+
     void OnValidate()            // runs when you change a value in the Inspector
     {
+        if (!_auto)
+        {
+            return;
+        }
         _poissonDisc = new PoissonDisc(tries, seed, (int)width, (int)height, radius);
 
 
@@ -24,6 +30,10 @@ public class PoissonPreview : MonoBehaviour
 
     void OnDrawGizmos()
     {
+        if (!_auto)
+        {
+            return;
+        }
         if (points == null) return;
         Gizmos.color = Color.cyan;
         foreach (Vector2 p in points)

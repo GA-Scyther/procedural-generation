@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UIElements;
@@ -7,6 +8,7 @@ public class WorldGen : MonoBehaviour
 {
 
     private World world;
+    private PoissonDisc poissonDisc;
 
     public int _size = 32;
     public int _seed = 23;
@@ -23,10 +25,15 @@ public class WorldGen : MonoBehaviour
 
     public bool _pointTexture = false;
 
+    [Range(1f, 20f)] public float _radius = 3.5f;
+    public int _tries = 30;
+    [Range(0f, 1f)] public float _minHeight = 0f, _maxHeight = 1;
 
     public MeshRenderer _meshRenderer;
     public MeshFilter _meshFilter;
     public MeshCollider _meshCollidier;
+
+    public LSystemGenerator _treeGenerator;
 
     public World.TileType[] _tileTypes;
 
@@ -37,12 +44,52 @@ public class WorldGen : MonoBehaviour
 
     private void OnValidate()
     {
+    }
+
+    [ContextMenu("Generate")]
+    public void Generate()
+    {
         World.CombinedWorldData combinedWorldData = GenerateWorld(_size, _seed, _octaveQuantity, _persistance, _lacunarity, _scale, _heightScale, _collisionLod, _fallofCurve, _tileTypes);
         _meshFilter.sharedMesh = combinedWorldData.meshData.GetMesh();
         Texture2D texture = combinedWorldData.meshData.GetTexture();
         if (_pointTexture) texture.filterMode = FilterMode.Point;
         _meshRenderer.sharedMaterial.mainTexture = texture;
         _meshCollidier.sharedMesh = combinedWorldData.collisionData.GetMesh();
+
+        ClearChildren();
+
+        _treeGenerator.GenerateTreeMesh();
+
+
+        Vector2[] points = PoissonGenerator();
+        foreach (Vector2 point in points)
+        {
+            Vector3 vertex = combinedWorldData.meshData.verticies[(int)point.y * _size + (int)point.x];
+            if (vertex.y > _minHeight && vertex.y < _maxHeight)
+            {
+                Transform tree = Instantiate(_treeGenerator._treeStartTransform.gameObject, transform).transform;
+                tree.position = new Vector3(point.x, vertex.y, point.y);
+            }
+        }
+    }
+
+
+    public void ClearChildren()
+    {
+        if (Application.isPlaying)
+        {
+            for (int i = transform.childCount - 1; i >= 0; i--)
+            {
+                Destroy(transform.GetChild(i).gameObject);
+            }
+        }
+        else
+        {
+            for (int i = transform.childCount - 1; i >= 0; i--)
+            {
+                DestroyImmediate(transform.GetChild(i).gameObject);
+            }
+        }
     }
 
     public World.CombinedWorldData GenerateWorld(int size, int seed, int octaveQuantity, float persistance, float lacunarity, float scale, float heightScale, int collisionLod, AnimationCurve fallofCurve, World.TileType[] tileTypes)
@@ -60,6 +107,18 @@ public class WorldGen : MonoBehaviour
         World.CombinedWorldData worldData = world.GenerateWorld(collisionLod,  true);
 
         return worldData;
+    }
+
+
+    public Vector2[] PoissonGenerator()
+    {
+        poissonDisc = new PoissonDisc(_tries, _seed, (int)_size, (int)_size, _radius);
+
+        poissonDisc.Init();
+        poissonDisc.Generate();
+        List<Vector2> points = poissonDisc.GetPoints();
+
+        return points.ToArray();
     }
 
     // Update is called once per frame
