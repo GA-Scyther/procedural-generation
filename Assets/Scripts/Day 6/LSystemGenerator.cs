@@ -81,6 +81,7 @@ public class LSystemGenerator : MonoBehaviour
             CreateLeaf(leaf);
         }
 
+        _targetMeshFilter.sharedMesh = new Mesh();
         TreeCombiner.Combine(_treeStartTransform, _targetMeshFilter);
 
         CleanUp();

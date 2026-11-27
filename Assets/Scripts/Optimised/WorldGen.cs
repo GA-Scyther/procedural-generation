@@ -64,8 +64,8 @@ public class WorldGen : MonoBehaviour
         Vector2[] points = PoissonGenerator();
         foreach (Vector2 point in points)
         {
-            Vector3 vertex = combinedWorldData.meshData.verticies[(int)point.y * _size + (int)point.x];
-            if (vertex.y > _minHeight && vertex.y < _maxHeight)
+            Vector3 vertex = combinedWorldData.meshData.verticies[Mathf.FloorToInt(point.y) * (int)_size + Mathf.FloorToInt(point.x)];
+            if (vertex.y >= _minHeight * _heightScale && vertex.y <= _maxHeight * _heightScale)
             {
                 Transform tree = Instantiate(_treeGenerator._treeStartTransform.gameObject, transform).transform;
                 tree.position = new Vector3(point.x, vertex.y, point.y);
