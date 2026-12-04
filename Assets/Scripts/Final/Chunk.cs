@@ -27,5 +27,43 @@ namespace Final
             }
         }
 
+        public void SetHeight(int x, int z, int height, byte id = 1)
+        {
+            if (height > position.y * World.CHUNK_SIZE)
+            {
+                for (int y = 0; 
+                    y < height - position.y * World.CHUNK_SIZE && y < World.CHUNK_SIZE; 
+                    y++)
+                {
+                    data[World.LocalIndex(x, y, z)] = id;
+                }
+            }
+        }
+
+        public void SetLayer(int x, int z, int height, int size, byte id = 1)
+        {
+            // Height is start height
+            if (height / World.CHUNK_SIZE == position.y || (height - size) / World.CHUNK_SIZE == position.y)
+            {
+                for (int y = 0; y < World.CHUNK_SIZE; y++)
+                {
+                    //int localHeight = height % World.CHUNK_SIZE;
+
+                    //// If distance from y to height is 
+                    //if (localHeight - y < size && localHeight - y >= 0)
+                    //{
+                    //    data[World.LocalIndex(x, y, z)] = id;
+                    //}
+
+                    int globalY = y + position.y * World.CHUNK_SIZE;
+
+                    // If distance from y to height is 
+                    if (height - globalY < size && height - globalY >= 0)
+                    {
+                        data[World.LocalIndex(x, y, z)] = id;
+                    }
+                }
+            }
+        }
     }
 }

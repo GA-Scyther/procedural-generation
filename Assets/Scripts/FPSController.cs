@@ -44,8 +44,8 @@ public class FPSController : MonoBehaviour
     private void Start()
     {
         // Lock and hide mouse cursor
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        //Cursor.lockState = CursorLockMode.Locked;
+        //Cursor.visible = false;
     }
 
     private void Update()

@@ -22,6 +22,6 @@ public abstract class MapLayerBase
     /// <param name="xSize"></param>
     /// <param name="zSize"></param>
     /// <returns></returns>
-    public abstract float[] GenerateLayer(int x, int z, int xSize, int zSize);
+    public abstract float[] GenerateLayer(int xStart, int zStart, int xSize, int zSize);
 
 }

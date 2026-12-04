@@ -20,7 +20,7 @@ MonoBehaviour:
       serializedVersion: 2
       x: 0
       y: 0
-      width: 16
+      width: 8
       height: 16
     side:
       serializedVersion: 2
@@ -50,19 +50,144 @@ MonoBehaviour:
       height: 8
     side:
       serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
+    top:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
+    bottom:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
+  - id: 2
+    all:
+      serializedVersion: 2
       x: 8
       y: 8
       width: 8
       height: 8
+    side:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
     top:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
+    bottom:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
+  - id: 3
+    all:
+      serializedVersion: 2
+      x: 0
+      y: 8
+      width: 8
+      height: 8
+    side:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
+    top:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
+    bottom:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
+  - id: 4
+    all:
       serializedVersion: 2
       x: 8
       y: 0
       width: 8
       height: 8
+    side:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
+    top:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
     bottom:
       serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
+  - id: 5
+    all:
+      serializedVersion: 2
       x: 0
-      y: 8
+      y: 4
+      width: 8
+      height: 8
+    side:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
+    top:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
+    bottom:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
+  - id: 6
+    all:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 8
+      height: 8
+    side:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
+    top:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 8
+      height: 8
+    bottom:
+      serializedVersion: 2
+      x: -1
+      y: -1
       width: 8
       height: 8

@@ -1,16 +1,30 @@
-using UnityEngine;
+using Final.Noise;
+
 /// <summary>
 /// Class for generating basic height of the terrain
 /// </summary>
 public class MapLayerHeight : MapLayerBase
 {
-    public MapLayerHeight(int seed) : base(seed)
+    internal float scale;
+    internal float heightScale;
+    public MapLayerHeight(int seed, float scale, float heightScale) : base(seed)
     {
-
+        this.scale = scale;
+        this.heightScale = heightScale;
     }
 
-    public override float[] GenerateLayer(int x, int y, int xSize, int ySize)
+    public override float[] GenerateLayer(int xStart, int zStart, int xSize, int zSize)
     {
-        throw new System.NotImplementedException();
+        float[] output = new float[xSize * zSize];
+
+        for (int z = 0; z < zSize; z++)
+        {
+            for (int x = 0; x < xSize; x++)
+            {
+                output[z * xSize + x] = Noise.PerlinBasic(xStart + x, zStart + z, seed, scale) * heightScale;
+            }
+        }
+
+        return output;
     }
 }

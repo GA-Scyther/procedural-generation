@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 307b4e89ba2bb724fb220472ef8878ec, type: 3}
+  m_Name: WorldGenerationSettings
+  m_EditorClassIdentifier: Assembly-CSharp::WorldGenerationSettings
+  waterLevel: 0.755
+  layers:
+  - id: 3
+    startOffset: 0
+    size: 1
+  - id: 2
+    startOffset: -1
+    size: 7
+  - id: 4
+    startOffset: -8
+    size: 13
+  minimumHeight: 0.7
+  maximumHeight: 1
+  horizontalScale: 50
+  verticalScale: 0.5
+  lacunarity: 2
+  persistance: 0.5
+  octaves: 4
+  horizontalScale2: 200
+  verticalScale2: 1
+  minimumCheeseHeight: 0.05
+  maximumCheeseHeight: 0.761
+  horizontalCheeseScale: 50
+  verticalCheeseScale: 1
+  cheeseAirThreashold: 0.507
+  minimumCellularHeight: 0
+  maximumCellularHeight: 0
+  horizontalCellularScale: 50
+  verticalCellularScale: 0.5
+  attempts: 30
+  radius: 8

@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -7,12 +8,14 @@ namespace Final
     {
         public GameObject chunkPrefab;
 
+
         public Game game;
 
         //public Dictionary<int2, Transform> instancedChunks;
         public GameObject[] instantiatedChunks;
 
         public VoxelMesh voxelMesh = new VoxelMesh();
+
 
         [ContextMenu("Clear Children")]
         public void ClearChildren()
@@ -48,10 +51,26 @@ namespace Final
 
             iChunk.GetComponent<MeshFilter>().sharedMesh = voxelMesh.ToMesh();
 
+            iChunk.AddComponent<MeshCollider>().sharedMesh = voxelMesh.ToMesh();
+
             iChunk.transform.parent = transform;
             iChunk.name = $"Chunk : {chunk.position.x}, {chunk.position.y}, {chunk.position.z}";
             iChunk.transform.localPosition = chunk.position * World.CHUNK_SIZE;
         }
 
+        public void Update()
+        {
+            if (game.world == null) return;
+
+            //if (game.world.dirtyChunks.Count > 0)
+            while (game.world.dirtyChunks.Count > 0)
+            {
+                int index = game.world.dirtyChunks.Dequeue();
+
+                DestroyImmediate(instantiatedChunks[index]);
+
+                InstantiateChunk(game.world.chunks[index], game.world);
+            }
+        }
     }
 }
