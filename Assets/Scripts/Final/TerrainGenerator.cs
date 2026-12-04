@@ -48,10 +48,12 @@ namespace Final
             //voxelMesh.AddArray(chunk.data, World.CHUNK_SIZE, game.textures);
             // Hopefully works with padding
             voxelMesh.AddArray(world.GetBlocks(chunk.position.x * World.CHUNK_SIZE - 1, chunk.position.y * World.CHUNK_SIZE - 1, chunk.position.z * World.CHUNK_SIZE - 1, World.CHUNK_SIZE + 2, World.CHUNK_SIZE + 2, World.CHUNK_SIZE + 2), 18, game.textures, padding: 1);
+            
+            Mesh mesh = voxelMesh.ToMesh();
 
-            iChunk.GetComponent<MeshFilter>().sharedMesh = voxelMesh.ToMesh();
+            iChunk.GetComponent<MeshFilter>().sharedMesh = mesh;
 
-            iChunk.AddComponent<MeshCollider>().sharedMesh = voxelMesh.ToMesh();
+            iChunk.AddComponent<MeshCollider>().sharedMesh = mesh;
 
             iChunk.transform.parent = transform;
             iChunk.name = $"Chunk : {chunk.position.x}, {chunk.position.y}, {chunk.position.z}";

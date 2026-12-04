@@ -16,8 +16,20 @@ namespace Final
             data = new byte[World.CHUNK_SIZE * World.CHUNK_SIZE * World.CHUNK_SIZE];
             this.index = index;
             this.position = position;
+
+            if (position.y == 0) FillLayer(0, 10);
         }
 
+        public void FillLayer(int y, byte id = 10)
+        {
+            for (int z = 0; z < World.CHUNK_SIZE; z++)
+            {
+                for (int x = 0; x < World.CHUNK_SIZE; x++)
+                {
+                    data[World.LocalIndex(x, y, z)] = id;
+                }
+            }
+        }
         
         public void Fill(byte id)
         {

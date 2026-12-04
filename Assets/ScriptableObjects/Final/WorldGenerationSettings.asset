@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 307b4e89ba2bb724fb220472ef8878ec, type: 3}
   m_Name: WorldGenerationSettings
   m_EditorClassIdentifier: Assembly-CSharp::WorldGenerationSettings
-  waterLevel: 0.755
+  waterLevel: 0.45
   layers:
   - id: 3
     startOffset: 0
@@ -23,8 +23,8 @@ MonoBehaviour:
   - id: 4
     startOffset: -8
     size: 13
-  minimumHeight: 0.7
-  maximumHeight: 1
+  minimumHeight: 0.4
+  maximumHeight: 0.8
   horizontalScale: 50
   verticalScale: 0.5
   lacunarity: 2
@@ -37,9 +37,10 @@ MonoBehaviour:
   horizontalCheeseScale: 50
   verticalCheeseScale: 1
   cheeseAirThreashold: 0.507
-  minimumCellularHeight: 0
-  maximumCellularHeight: 0
-  horizontalCellularScale: 50
-  verticalCellularScale: 0.5
+  cellularCaves: 1
+  minimumCellularHeight: 0.1
+  maximumCellularHeight: 0.4
+  fillPercentage: 0.4
+  passes: 4
   attempts: 30
   radius: 8

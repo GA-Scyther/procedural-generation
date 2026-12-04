@@ -123,22 +123,18 @@ namespace Final
             // A (Start)
             verticies.Add(pos);
             normals.Add(Vector3.down);
-            uvs.Add(new(uv.x, uv.y));
 
             // B (East)
             verticies.Add(pos + Vector3.right);
             normals.Add(Vector3.down);
-            uvs.Add(new(uv.xMax, uv.y));
 
             // C (North, East)
             verticies.Add(pos + Vector3.forward + Vector3.right);
             normals.Add(Vector3.down);
-            uvs.Add(new(uv.xMax, uv.yMax));
 
             // D (North)
             verticies.Add(pos + Vector3.forward);
             normals.Add(Vector3.down);
-            uvs.Add(new(uv.x, uv.yMax));
 
             // Triangles
             triangles.Add(vIndex); // A
@@ -149,6 +145,11 @@ namespace Final
             triangles.Add(vIndex + 2); // C
             triangles.Add(vIndex + 3); // D
 
+            // UVs
+            uvs.Add(new(uv.x, uv.y));
+            uvs.Add(new(uv.x, uv.yMax));
+            uvs.Add(new(uv.xMax, uv.yMax));
+            uvs.Add(new(uv.xMax, uv.y));
         }
         private void FaceUp(Vector3 pos, Rect uv)
         {
@@ -251,9 +252,9 @@ namespace Final
 
             // UVs
             uvs.Add(new(uv.x, uv.y));
-            uvs.Add(new(uv.xMax, uv.y));
-            uvs.Add(new(uv.xMax, uv.yMax));
             uvs.Add(new(uv.x, uv.yMax));
+            uvs.Add(new(uv.xMax, uv.yMax));
+            uvs.Add(new(uv.xMax, uv.y));
         }
         private void FaceEast(Vector3 pos, Rect uv)
         {
@@ -286,9 +287,9 @@ namespace Final
 
             // UVs
             uvs.Add(new(uv.x, uv.y));
-            uvs.Add(new(uv.xMax, uv.y));
-            uvs.Add(new(uv.xMax, uv.yMax));
             uvs.Add(new(uv.x, uv.yMax));
+            uvs.Add(new(uv.xMax, uv.yMax));
+            uvs.Add(new(uv.xMax, uv.y));
         }
         private void FaceWest(Vector3 pos, Rect uv)
         {

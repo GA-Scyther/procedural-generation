@@ -25,6 +25,7 @@ namespace Final
         public int seed = 23;
         public int worldSize = 10;
         public int worldHeight = 3;
+        public bool addWater = false;
 
         public WorldGenerationSettings worldGenerationSettings;
 
@@ -112,10 +113,13 @@ namespace Final
 
             terrainGenerator.InstantiateWorld(world);
 
-            if (water != null) DestroyImmediate(water);
-            water = GameObject.Instantiate(waterPrefab);
-            water.transform.localScale = new Vector3(world.fullWorldSize, 1, world.fullWorldSize);
-            water.transform.position = new Vector3(world.fullWorldSize/2, worldGenerationSettings.waterLevel * world.fullWorldHeight, world.fullWorldSize/2);
+            if (addWater)
+            {
+                if (water != null) DestroyImmediate(water);
+                water = GameObject.Instantiate(waterPrefab);
+                water.transform.localScale = new Vector3(world.fullWorldSize, 1, world.fullWorldSize);
+                water.transform.position = new Vector3(world.fullWorldSize / 2, worldGenerationSettings.waterLevel * world.fullWorldHeight, world.fullWorldSize / 2);
+            }
 
             player.transform.position = (Vector3Int)world.GetSpawnPoint(world.WorldMiddle()) + Vector3.up;
 

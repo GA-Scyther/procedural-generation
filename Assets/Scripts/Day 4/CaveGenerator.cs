@@ -103,7 +103,7 @@ public class CaveGenerator : MonoBehaviour
 
     public void Generate3()
     {
-        _cave3 = new Cave3(_size, _fillPercentage, _seed);
+        _cave3 = new Cave3(_size, _size, (float)_fillPercentage, _seed);
             
         _cave3.GenerateMatrix();
 

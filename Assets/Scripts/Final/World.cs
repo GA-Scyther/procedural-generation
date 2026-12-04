@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.LightTransport;
@@ -181,14 +182,14 @@ namespace Final
             checkIndex = chunkIndex - 1;
             if (checkIndex >= 0 && checkIndex < chunks.Length) { dirtyChunks.Enqueue(checkIndex); }
 
-            checkIndex = chunkIndex + CHUNK_SIZE;
+            checkIndex = chunkIndex + worldSize;
             if (checkIndex >= 0 && checkIndex < chunks.Length) { dirtyChunks.Enqueue(checkIndex); }
-            checkIndex = chunkIndex - CHUNK_SIZE;
+            checkIndex = chunkIndex - worldSize;
             if (checkIndex >= 0 && checkIndex < chunks.Length) { dirtyChunks.Enqueue(checkIndex); }
 
-            checkIndex = chunkIndex + CHUNK_SIZE * CHUNK_SIZE;
+            checkIndex = chunkIndex + worldSize * worldHeight;
             if (checkIndex >= 0 && checkIndex < chunks.Length) { dirtyChunks.Enqueue(checkIndex); }
-            checkIndex = chunkIndex - CHUNK_SIZE * CHUNK_SIZE;
+            checkIndex = chunkIndex - worldSize * worldHeight;
             if (checkIndex >= 0 && checkIndex < chunks.Length) { dirtyChunks.Enqueue(checkIndex); }
         }
 
@@ -258,8 +259,9 @@ namespace Final
             mapLayerHeight = new MapLayerHeightDetailed(seed + 23, worldGenerationSettings.horizontalScale, worldGenerationSettings.verticalScale, worldGenerationSettings.octaves, worldGenerationSettings.lacunarity, worldGenerationSettings.persistance);
             mapLayerHeightMountains = new MapLayerHeight(seed + 12167, worldGenerationSettings.horizontalScale2, worldGenerationSettings.verticalScale2);
             //mapLayerCheeseCaves = new MapLayerCheese(seed + 6436343, worldGenerationSettings.horizontalCheeseScale, worldGenerationSettings.verticalCheeseScale);
+            //mapLayerCellular = new MapLayerCellularAutomata(seed + 6436343, 0, 0.5f, (int)(worldGenerationSettings.minimumCellularHeight * fullWorldHeight), (int)(worldGenerationSettings.maximumCellularHeight * fullWorldHeight));
 
-            // Generate Layers in order
+            // Generate Layers in order`
 
             // For Every Chunk Column
             for (int z = 0; z < worldSize; z++)
@@ -268,7 +270,6 @@ namespace Final
                 {
                     float[] v = mapLayerHeight.GenerateLayer(x * CHUNK_SIZE, z * CHUNK_SIZE, CHUNK_SIZE, CHUNK_SIZE);
                     float[] vM = mapLayerHeightMountains.GenerateLayer(x * CHUNK_SIZE, z * CHUNK_SIZE, CHUNK_SIZE, CHUNK_SIZE);
-
 
 
                     // For every chunk in column
@@ -293,14 +294,37 @@ namespace Final
 
                             }
                         }
+                    }
+
+                }
+            }
 
 
+            if (worldGenerationSettings.cellularCaves)
+            {
+                int startHeight = (int)(worldGenerationSettings.minimumCellularHeight * fullWorldHeight);
+                int maxHeight = (int)(worldGenerationSettings.maximumCellularHeight * fullWorldHeight);
 
+                Cave3D cave = new Cave3D(fullWorldSize, maxHeight - startHeight, worldGenerationSettings.fillPercentage, seed);
+                cave.GenerateMatrix();
+                for (int i = 0; i < worldGenerationSettings.passes; i++)
+                {
+                    cave.Pass();
+                }
+
+                int[,,] matrix = cave.GetMatrix();
+
+                for (int z = 0; z < fullWorldSize; z++)
+                {
+                    for (int y = startHeight; y < maxHeight; y++)
+                    {
+                        for (int x = 0; x < fullWorldSize; x++)
+                        {
+                            if (matrix[x, y - startHeight, z] == 0) SetBlock(x, y, z, 0);
+                        }
                     }
                 }
             }
         }
-
-
     }
 }

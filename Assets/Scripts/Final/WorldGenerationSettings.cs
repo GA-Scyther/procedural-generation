@@ -43,10 +43,12 @@ public class WorldGenerationSettings : ScriptableObject
     [Range(0f, 1f)] public float cheeseAirThreashold;
 
     [Header("Cellular Automata")]
+    public bool cellularCaves = false;
     [Range(0f, 1f)] public float minimumCellularHeight;
     [Range(0f, 1f)] public float maximumCellularHeight;
-    public float horizontalCellularScale = 50f;
-    public float verticalCellularScale = 0.5f;
+    [Range(0f, 1f)] public float fillPercentage;
+    public int passes;
+
 
 
     [Header("Trees")]
