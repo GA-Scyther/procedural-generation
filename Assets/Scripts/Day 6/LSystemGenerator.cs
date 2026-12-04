@@ -1,8 +1,6 @@
 using LSystem;
 using System;
 using System.Collections.Generic;
-using Unity.Android.Gradle;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class LSystemGenerator : MonoBehaviour
@@ -102,7 +100,7 @@ public class LSystemGenerator : MonoBehaviour
 
         t.localPosition = position;
         t.localScale = new Vector3(_leafWidth, _leafWidth, _leafWidth);
-        
+
     }
 
     public void CleanUp()

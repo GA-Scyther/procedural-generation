@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09ebcb509afd41f48be9842790e04619, type: 3}
+  m_Name: Textures
+  m_EditorClassIdentifier: Assembly-CSharp::Final.Textures
+  colourAtlas: {fileID: 2800000, guid: 054b7aab50731864fbbf4e05f8353e6b, type: 3}
+  textureSize: 16
+  backupTexture:
+    id: 0
+    all:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 16
+      height: 16
+    side:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 0
+      height: 0
+    top:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 0
+      height: 0
+    bottom:
+      serializedVersion: 2
+      x: -1
+      y: -1
+      width: 0
+      height: 0
+  texturesReference:
+  - id: 1
+    all:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 8
+      height: 8
+    side:
+      serializedVersion: 2
+      x: 8
+      y: 8
+      width: 8
+      height: 8
+    top:
+      serializedVersion: 2
+      x: 8
+      y: 0
+      width: 8
+      height: 8
+    bottom:
+      serializedVersion: 2
+      x: 0
+      y: 8
+      width: 8
+      height: 8

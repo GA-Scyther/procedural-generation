@@ -1,7 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
-using Unity.Android.Gradle.Manifest;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace LSystem
@@ -71,7 +68,7 @@ namespace LSystem
         {
             _transformStack = new Stack<TransformSaved>();
 
-            
+
             _lines = new List<LSystemLine>();
         }
 

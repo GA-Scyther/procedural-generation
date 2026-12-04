@@ -93,6 +93,8 @@ public class World
                 triangles = triangles
             };
 
+            mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
+
             return mesh;
         }
 
